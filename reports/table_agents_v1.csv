@@ -1,0 +1,5 @@
+Agent,Accuracy (%),ROC-AUC,Fit (s),Predict (ms / 1k docs)
+ml,99.73,1.0000,60.9,360
+linguistic,88.39,0.9265,11.1,309
+statistical,77.83,0.8564,8.5,236
+evidence,88.76,0.9593,16.2,452

@@ -1,0 +1,4 @@
+Protocol,Seeds,Test articles,Test items also in train,One-word rule acc (%),ML baseline acc (%),ML baseline errors,Best adjudicator (4 agents),Its accuracy (%),Errors fixed / broken
+v1,1,8980,1878,99.27,99.73,24.0,majority,99.41,8 / 37
+dedup,3,7728,0,99.39 ± 0.10,99.64 ± 0.08,28.0 ± 6.4,stacking,99.75 ± 0.05,14 / 5
+clean,3,7710,0,45.08 ± 0.00,97.22 ± 0.02,214.3 ± 1.7,stacking,98.73 ± 0.08,146 / 30

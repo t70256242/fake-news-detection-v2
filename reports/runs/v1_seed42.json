@@ -1,0 +1,255 @@
+{
+  "protocol": "v1",
+  "protocol_description": "Dissertation protocol: raw text, duplicates kept, 80/20 split with seed 42",
+  "seed": 42,
+  "data": {
+    "protocol": "v1",
+    "rows": 44898,
+    "train": 35918,
+    "val": 0,
+    "test": 8980,
+    "test_fake": 4696,
+    "test_real": 4284,
+    "train_test_text_overlap": 1878
+  },
+  "shortcut_rule": {
+    "accuracy": 0.9926503340757238,
+    "macro_f1": 0.9926386344555131,
+    "errors": 66,
+    "brier": 0.0073496659242761695,
+    "ece": 0.007349665924276216,
+    "roc_auc": 0.9929113042150421
+  },
+  "agents": [
+    {
+      "name": "ml",
+      "accuracy": 0.9973273942093541,
+      "macro_f1": 0.9973217566413277,
+      "errors": 24,
+      "brier": 0.013671303869780807,
+      "ece": 0.08146322013678356,
+      "roc_auc": 0.9999662485664339,
+      "fit_seconds": 60.85,
+      "predict_ms_per_1k_docs": 360.2
+    },
+    {
+      "name": "linguistic",
+      "accuracy": 0.8838530066815145,
+      "macro_f1": 0.883836514256523,
+      "errors": 1043,
+      "brier": 0.09703765057454834,
+      "ece": 0.07533248055559737,
+      "roc_auc": 0.9265369975360958,
+      "fit_seconds": 11.12,
+      "predict_ms_per_1k_docs": 308.8
+    },
+    {
+      "name": "statistical",
+      "accuracy": 0.7782850779510022,
+      "macro_f1": 0.7777392823123386,
+      "errors": 1991,
+      "brier": 0.1544700073051109,
+      "ece": 0.02898012048032582,
+      "roc_auc": 0.856370699898358,
+      "fit_seconds": 8.5,
+      "predict_ms_per_1k_docs": 235.8
+    },
+    {
+      "name": "evidence",
+      "accuracy": 0.8876391982182628,
+      "macro_f1": 0.8870528831748471,
+      "errors": 1009,
+      "brier": 0.07956584391126918,
+      "ece": 0.01341047340386599,
+      "roc_auc": 0.9592516556594245,
+      "fit_seconds": 16.22,
+      "predict_ms_per_1k_docs": 452.5
+    }
+  ],
+  "adjudicators": [
+    {
+      "name": "passthrough",
+      "accuracy": 0.9973273942093541,
+      "macro_f1": 0.9973217566413277,
+      "errors": 24,
+      "brier": 0.013671303869780807,
+      "ece": 0.08146322013678356,
+      "roc_auc": 0.9999662485664339,
+      "fixed": 0,
+      "broken": 0,
+      "changed": 0,
+      "p_value": 1.0,
+      "acc_diff_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "majority",
+      "accuracy": 0.994097995545657,
+      "macro_f1": 0.99408584687637,
+      "errors": 53,
+      "brier": 0.023693519186307358,
+      "ece": 0.07932832746788433,
+      "roc_auc": 0.9983575876403941,
+      "fixed": 8,
+      "broken": 37,
+      "changed": 45,
+      "p_value": 1.5374090196473844e-05,
+      "acc_diff_ci95": [
+        -0.004677060133630289,
+        -0.0018930957683741649
+      ]
+    },
+    {
+      "name": "soft_vote",
+      "accuracy": 0.9847438752783965,
+      "macro_f1": 0.9847133930177758,
+      "errors": 137,
+      "brier": 0.05030978509935478,
+      "ece": 0.17493322926845295,
+      "roc_auc": 0.9989018605738718,
+      "fixed": 18,
+      "broken": 131,
+      "changed": 149,
+      "p_value": 2.2754371745663552e-22,
+      "acc_diff_ci95": [
+        -0.015367483296213808,
+        -0.010019487750556808
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "name": "linear_text (single model)",
+      "accuracy": 0.9925389755011136,
+      "macro_f1": 0.9925245117452922,
+      "errors": 67,
+      "brier": 0.007298580238894767,
+      "ece": 0.021057591016523686,
+      "roc_auc": 0.9996768014417579,
+      "fixed": 14,
+      "broken": 57,
+      "changed": 71,
+      "p_value": 2.6659171387086086e-07,
+      "acc_diff_ci95": [
+        -0.0066815144766146995,
+        -0.0030066815144766147
+      ]
+    }
+  ],
+  "ablation": [],
+  "agent_explanations": {
+    "linguistic": [
+      {
+        "feature": "questions_per_1k_chars",
+        "weight_towards_fake": 3.392753909003042
+      },
+      {
+        "feature": "exclamations_per_1k_chars",
+        "weight_towards_fake": 2.912255604904808
+      },
+      {
+        "feature": "ellipses_per_1k_chars",
+        "weight_towards_fake": -2.791191477961979
+      },
+      {
+        "feature": "sentence_words_std",
+        "weight_towards_fake": 1.9898116573279518
+      },
+      {
+        "feature": "all_caps_words_per_1k",
+        "weight_towards_fake": 1.7267703463511868
+      },
+      {
+        "feature": "uppercase_char_ratio",
+        "weight_towards_fake": -1.4030683131879984
+      },
+      {
+        "feature": "second_person_per_1k_words",
+        "weight_towards_fake": 1.2005632428830215
+      },
+      {
+        "feature": "first_person_per_1k_words",
+        "weight_towards_fake": 0.41966951540772307
+      },
+      {
+        "feature": "mean_sentence_words",
+        "weight_towards_fake": 0.0341250991452397
+      }
+    ],
+    "statistical": [
+      {
+        "feature": "log_words",
+        "weight_towards_fake": 3.2607799620439977
+      },
+      {
+        "feature": "mean_word_length",
+        "weight_towards_fake": -3.0916092120623424
+      },
+      {
+        "feature": "log_sentences",
+        "weight_towards_fake": -2.5467534644836314
+      },
+      {
+        "feature": "hapax_ratio_first300",
+        "weight_towards_fake": 1.271776267907827
+      },
+      {
+        "feature": "type_token_ratio_first300",
+        "weight_towards_fake": -0.8535505106750596
+      },
+      {
+        "feature": "digit_char_ratio",
+        "weight_towards_fake": 0.643104667017001
+      },
+      {
+        "feature": "punctuation_per_1k_chars",
+        "weight_towards_fake": -0.42153092469588754
+      },
+      {
+        "feature": "long_word_ratio",
+        "weight_towards_fake": -0.04767159493742816
+      }
+    ],
+    "evidence": [
+      {
+        "feature": "clickbait_per_1k",
+        "weight_towards_fake": 5.1003617638619145
+      },
+      {
+        "feature": "quote_marks_per_1k_words",
+        "weight_towards_fake": -2.6340354833445865
+      },
+      {
+        "feature": "weekday_mentions_per_1k",
+        "weight_towards_fake": -1.4970905309857214
+      },
+      {
+        "feature": "attribution_verbs_per_1k",
+        "weight_towards_fake": -1.4137796106485014
+      },
+      {
+        "feature": "official_sources_per_1k",
+        "weight_towards_fake": -0.7311416366238913
+      },
+      {
+        "feature": "hedges_per_1k",
+        "weight_towards_fake": 0.5092019721892372
+      },
+      {
+        "feature": "numbers_per_1k",
+        "weight_towards_fake": -0.20770105674381872
+      },
+      {
+        "feature": "percentages_per_1k",
+        "weight_towards_fake": -0.199009502914952
+      },
+      {
+        "feature": "according_to_per_1k",
+        "weight_towards_fake": 0.057840035901002645
+      }
+    ]
+  },
+  "runtime_seconds": 141.2
+}

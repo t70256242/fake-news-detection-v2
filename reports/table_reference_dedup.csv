@@ -1,0 +1,4 @@
+System,Accuracy (%),Errors,Compared with,Fixed / broken,Seeds with p<0.05
+linear_text (single model),99.17 ± 0.08,64.0 ± 6.2,ML baseline (RF),11 / 47,3/3
+stacking (4 agents),99.75 ± 0.05,19.3 ± 3.9,linear_text,53 / 8,3/3
+stacking (4 agents + linear_text),99.74 ± 0.04,20.0 ± 2.9,linear_text,51 / 7,3/3

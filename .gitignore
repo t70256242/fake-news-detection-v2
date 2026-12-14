@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data: ISOT is not redistributed (download it yourself, see README)
+data/raw/*
+!data/raw/.gitkeep
+
+# Per-article prediction dumps are large; summaries in reports/ are committed
+reports/runs/*_test_predictions.csv.gz
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+Adjudicator,Accuracy (%),Macro-F1 (%),Errors,Fixed,Broken,Seeds with p<0.05,ROC-AUC,ECE
+passthrough,99.73,99.73,24.0,0.0,0.0,0/1,1.0000,0.0815
+majority,99.41,99.41,53.0,8.0,37.0,1/1,0.9984,0.0793
+soft_vote,98.47,98.47,137.0,18.0,131.0,1/1,0.9989,0.1749

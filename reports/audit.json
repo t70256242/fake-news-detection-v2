@@ -1,0 +1,164 @@
+{
+  "rows": 44898,
+  "fake": 23481,
+  "real": 21417,
+  "dedup": {
+    "input_rows": 44898,
+    "dropped_empty": 631,
+    "dropped_conflicting_label": 0,
+    "dropped_duplicates": 5630,
+    "output_rows": 38637
+  },
+  "empty_text_fake_share": 0.9984,
+  "v1_test_items_also_in_train": 1878,
+  "one_word_rule_accuracy": {
+    "v1": 0.9927,
+    "clean": 0.4508
+  },
+  "cue_prevalence": [
+    {
+      "rule": "reuters_dateline",
+      "fake_pct": 0.0,
+      "real_pct": 98.8,
+      "why": "real articles open with a 'CITY (Reuters) -' dateline"
+    },
+    {
+      "rule": "reuters_token",
+      "fake_pct": 1.3,
+      "real_pct": 99.8,
+      "why": "the agency name itself identifies the real class"
+    },
+    {
+      "rule": "tweet_embed",
+      "fake_pct": 14.8,
+      "real_pct": 0.0,
+      "why": "embedded tweets only occur in fake articles"
+    },
+    {
+      "rule": "url",
+      "fake_pct": 14.3,
+      "real_pct": 0.2,
+      "why": "links appear almost only in fake articles"
+    },
+    {
+      "rule": "short_link",
+      "fake_pct": 22.6,
+      "real_pct": 1.0,
+      "why": "bare short links such as bit.ly/..."
+    },
+    {
+      "rule": "handle",
+      "fake_pct": 26.1,
+      "real_pct": 1.3,
+      "why": "twitter handles appear almost only in fake articles"
+    },
+    {
+      "rule": "image_credit",
+      "fake_pct": 34.7,
+      "real_pct": 0.1,
+      "why": "'Featured image via' / 'Photo by ... Getty Images' only in fake"
+    },
+    {
+      "rule": "getty",
+      "fake_pct": 16.8,
+      "real_pct": 0.0,
+      "why": "photo-agency credits (fake only)"
+    },
+    {
+      "rule": "site_branding",
+      "fake_pct": 6.2,
+      "real_pct": 0.0,
+      "why": "outlet branding (fake only)"
+    },
+    {
+      "rule": "read_more",
+      "fake_pct": 10.0,
+      "real_pct": 0.0,
+      "why": "blog-style footers (fake only)"
+    },
+    {
+      "rule": "apostrophes",
+      "fake_pct": 9.5,
+      "real_pct": 48.0,
+      "why": "scraping stripped apostrophes from most fake text ('don t'); normalise both classes"
+    }
+  ],
+  "shortcut_features_v1": {
+    "linear_model_accuracy": 0.9925,
+    "top_real": [
+      "reuters",
+      "said",
+      "washington reuters",
+      "on",
+      "said on",
+      "reuters the",
+      "president donald",
+      "edt",
+      "washington",
+      "on wednesday",
+      "on tuesday",
+      "republican",
+      "on thursday",
+      "reuters president",
+      "on friday"
+    ],
+    "top_fake": [
+      "via",
+      "us",
+      "read more",
+      "this",
+      "mr",
+      "president trump",
+      "com",
+      "the us",
+      "just",
+      "read",
+      "gop",
+      "image",
+      "hillary",
+      "featured image",
+      "watch"
+    ]
+  },
+  "shortcut_features_clean": {
+    "linear_model_accuracy": 0.9847,
+    "top_real": [
+      "said",
+      "on",
+      "said on",
+      "president donald",
+      "on tuesday",
+      "on wednesday",
+      "on thursday",
+      "on friday",
+      "republican",
+      "on monday",
+      "said in",
+      "edt",
+      "told",
+      "in",
+      "president barack"
+    ],
+    "top_fake": [
+      "via",
+      "us",
+      "this",
+      "president trump",
+      "gop",
+      "just",
+      "the us",
+      "mr",
+      "watch",
+      "is",
+      "rep",
+      "president obama",
+      "that",
+      "sen",
+      "hillary"
+    ]
+  },
+  "example_cleaning": {
+    "before": "WASHINGTON (Reuters) - The head of a conservative Republican faction in the U.S. Congress, who voted this month for a huge expansion of the national debt to pay",
+    "after": "The head of a conservative Republican faction in the U.S. Congress, who voted this month for a huge expansion of the national debt to pay for tax cuts, called h"
+  }
+}

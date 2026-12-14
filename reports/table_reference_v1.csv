@@ -1,0 +1,2 @@
+System,Accuracy (%),Errors,Compared with,Fixed / broken,Seeds with p<0.05
+linear_text (single model),99.25,67.0,ML baseline (RF),14 / 57,1/1
