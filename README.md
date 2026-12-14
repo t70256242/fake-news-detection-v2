@@ -186,7 +186,7 @@ reports/           audit, results.md, CSV tables, figures, per-run JSON
 - **A retrieval-based evidence agent** that checks claims against external sources, the step
   from classification towards fact-checking.
 
-## Results in one paragraph (for a CV or interview)
+## Results in one paragraph
 
 > Re-evaluated my MSc fake-news system and found its 99.8% accuracy was driven by dataset leakage:
 > a one-word rule ("mentions Reuters") scored 99.3%, and 21% of test articles also appeared in
